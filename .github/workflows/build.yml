@@ -1,4 +1,4 @@
-yaml
+
 name: Build Galaxy L6 Cluster APK
 on: [push]
 jobs:
