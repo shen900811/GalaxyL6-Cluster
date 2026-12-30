@@ -1,0 +1,90 @@
+bat
+@echo off
+chcp 65001 >nul
+echo ========================================================
+echo   2023款 吉利银河L6 (Flyme Auto 2.3.1) 融合仪表一键打包器
+echo ========================================================
+
+:: 1. 创建标准 Android 工程目录结构
+mkdir app\src\main\java\com\galaxy\l6\cluster 2>nul
+mkdir app\src\main\res\layout 2>nul
+mkdir app\src\main\res\drawable 2>nul
+
+:: 2. 生成 settings.gradle
+(
+echo pluginManagement {
+echo     repositories { google(^); mavenCentral(^); gradlePluginPortal(^) }
+echo }
+echo dependencyResolutionManagement {
+echo     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS^)
+echo     repositories { google(^); mavenCentral(^) }
+echo }
+echo rootProject.name = "GalaxyL6Cluster"
+echo include ':app'
+) > settings.gradle
+
+:: 3. 生成根目录 build.gradle
+(
+echo plugins {
+echo     id 'com.android.application' version '8.2.2' apply false
+echo     id 'org.jetbrains.kotlin.android' version '1.9.22' apply false
+echo }
+) > build.gradle
+
+:: 4. 生成 app/build.gradle
+(
+echo plugins {
+echo     id 'com.android.application'
+echo     id 'org.jetbrains.kotlin.android'
+echo }
+echo android {
+echo     namespace 'com.galaxy.l6.cluster'
+echo     compileSdk 34
+echo     defaultConfig {
+echo         applicationId "com.galaxy.l6.cluster"
+echo         minSdk 28
+echo         targetSdk 34
+echo         versionCode 1
+echo         versionName "2.3.1"
+echo     }
+echo     compileOptions {
+echo         sourceCompatibility JavaVersion.VERSION_17
+echo         targetCompatibility JavaVersion.VERSION_17
+echo     }
+echo     kotlinOptions { jvmTarget = '17' }
+echo }
+echo dependencies {
+echo     implementation 'androidx.core:core-ktx:1.12.0'
+echo     implementation 'androidx.appcompat:appcompat:1.6.1'
+echo     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+echo }
+) > app\build.gradle
+
+:: 5. 生成 AndroidManifest.xml
+(
+echo ^<?xml version="1.0" encoding="utf-8"?^>
+echo ^<manifest xmlns:android="http://android.com"^>
+echo     ^<uses-permission android:name="android.permission.BLUETOOTH" /^>
+echo     ^<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" /^>
+echo     ^<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" /^>
+echo     ^<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" /^>
+echo     ^<uses-permission android:name="android.permission.WAKE_LOCK" /^>
+echo     ^<application android:label="银河L6融合仪表" android:theme="@style/Theme.AppCompat.NoActionBar"^>
+echo         ^<activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="sensorLandscape"^>
+echo             ^<intent-filter^>
+echo                 ^<action android:name="android.intent.action.MAIN" /^>
+echo                 ^<category android:name="android.intent.category.LAUNCHER" /^>
+echo             ^</intent-filter^>
+echo         ^</activity^>
+echo     ^</application^>
+echo ^</manifest^>
+) > app\src\main\AndroidManifest.xml
+
+:: 6. 生成限速红圈样式 bg_speed_limit_circle.xml
+(
+echo ^<?xml version="1.0" encoding="utf-8"?^>
+echo ^<shape xmlns:android="http://android.com" android:shape="oval"^>
+echo     ^<solid android:color="#FFFFFF" /^>
+echo     ^<stroke android:width="5dp" android:color="#EF4444" /^>
+echo ^</shape^>
+) > app\src\main\res\drawable\bg_speed_limit_circle.xml
